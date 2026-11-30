@@ -1,0 +1,8 @@
+.movie-card { overflow: hidden; border: 1px solid #2b3040; border-radius: 16px; background: #191d29; transition: transform .2s ease, border-color .2s ease; }
+.movie-card:hover { transform: translateY(-5px); border-color: #69734f; }
+.poster-wrap { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: #252a39; }
+.movie-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rating-pill { position: absolute; top: 12px; right: 12px; padding: 7px 10px; border-radius: 8px; color: #151a10; background: #a9f36e; font-size: 12px; font-weight: 900; }
+.movie-info { padding: 15px; }
+.movie-info h3 { margin: 0 0 9px; font-size: 16px; line-height: 1.35; }
+.movie-info p { display: -webkit-box; margin: 0; overflow: hidden; color: #a6a9b9; font-size: 12px; line-height: 1.6; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }

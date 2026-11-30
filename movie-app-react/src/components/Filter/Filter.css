@@ -1,0 +1,6 @@
+.control-card { padding: 22px; border: 1px solid #2b3040; border-radius: 18px; background: rgba(24, 28, 40, .88); }
+.control-title { margin-bottom: 18px; color: #a9f36e; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; }
+.field-label { display: block; margin: 13px 0 8px; color: #b8bdcc; font-size: 12px; }
+.control-card input, .control-card select, .add-movie-card input, .add-movie-card textarea { width: 100%; padding: 12px 13px; color: #f5f6fb; border: 1px solid #34394b; border-radius: 10px; outline: none; background: #111520; }
+.control-card input:focus, .control-card select:focus, .add-movie-card input:focus, .add-movie-card textarea:focus { border-color: #a9f36e; box-shadow: 0 0 0 3px rgba(169, 243, 110, .1); }
+.control-card select option { background: #111520; }
