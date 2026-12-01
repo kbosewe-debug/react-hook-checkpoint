@@ -1,0 +1,45 @@
+.add-movie-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  margin: 25px auto;
+  max-width: 1000px;
+  background-color: #1e1e2f;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.add-movie-input {
+  flex: 1 1 200px;
+  padding: 12px 15px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background-color: #2b2b3d;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.add-movie-input:focus {
+  border-color: #e50914;
+}
+
+.add-movie-input::placeholder {
+  color: #aaa;
+}
+
+.add-movie-button {
+  padding: 12px 22px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-movie-button:hover {
+  background-color: #b20710;
+}

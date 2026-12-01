@@ -1,102 +1,86 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import "./AddMovie.css";
 
-const emptyMovie = { title: "", description: "", posterURL: "", rating: "" };
-
 function AddMovie({ onAddMovie }) {
-  const [movieForm, setMovieForm] = useState(emptyMovie);
-  const [formError, setFormError] = useState("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [posterURL, setPosterURL] = useState("");
+  const [trailerURL, setTrailerURL] = useState("");
+  const [rating, setRating] = useState("");
 
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setMovieForm((previousForm) => ({ ...previousForm, [name]: value }));
-  }
-
-  function handleSubmit(event) {
+  const handleSubmit = (event) => {
     event.preventDefault();
-    const rating = Number(movieForm.rating);
 
-    if (
-      !movieForm.title.trim() ||
-      !movieForm.description.trim() ||
-      !movieForm.posterURL.trim()
-    ) {
-      setFormError("Please fill in every field.");
-      return;
-    }
-    if (!Number.isFinite(rating) || rating < 0 || rating > 10) {
-      setFormError("Rating must be a number from 0 to 10.");
+    if (!title || !description || !posterURL || !trailerURL || !rating) {
+      alert("Please fill in all the fields.");
       return;
     }
 
-    onAddMovie({ ...movieForm, title: movieForm.title.trim(), rating });
-    setMovieForm(emptyMovie);
-    setFormError("");
-  }
+    const newMovie = {
+      id: Date.now(),
+      title: title,
+      description: description,
+      posterURL: posterURL,
+      trailerURL: trailerURL,
+      rating: Number(rating),
+    };
+
+    onAddMovie(newMovie);
+
+    setTitle("");
+    setDescription("");
+    setPosterURL("");
+    setTrailerURL("");
+    setRating("");
+  };
 
   return (
-    <form className="control-card add-movie-card" onSubmit={handleSubmit}>
-      <div className="control-title">ADD TO YOUR COLLECTION</div>
-      <div className="form-grid">
-        <div>
-          <label className="field-label" htmlFor="new-title">
-            Movie title
-          </label>
-          <input
-            id="new-title"
-            name="title"
-            value={movieForm.title}
-            onChange={handleChange}
-            placeholder="Movie name"
-          />
-        </div>
-        <div>
-          <label className="field-label" htmlFor="new-rating">
-            Rating / 10
-          </label>
-          <input
-            id="new-rating"
-            name="rating"
-            type="number"
-            min="0"
-            max="10"
-            step="0.1"
-            value={movieForm.rating}
-            onChange={handleChange}
-            placeholder="8.5"
-          />
-        </div>
-      </div>
-      <label className="field-label" htmlFor="new-poster">
-        Poster image URL
-      </label>
+    <form className="add-movie-form" onSubmit={handleSubmit}>
+      <h2 className="add-movie-heading">Add a New Movie</h2>
+
       <input
-        id="new-poster"
-        name="posterURL"
-        type="url"
-        value={movieForm.posterURL}
-        onChange={handleChange}
-        placeholder="https://example.com/poster.jpg"
+        className="add-movie-input"
+        type="text"
+        placeholder="Movie title"
+        value={title}
+        onChange={(event) => setTitle(event.target.value)}
       />
-      <label className="field-label" htmlFor="new-description">
-        Description
-      </label>
+
       <textarea
-        id="new-description"
-        name="description"
-        rows="2"
-        value={movieForm.description}
-        onChange={handleChange}
-        placeholder="A short description..."
+        className="add-movie-input add-movie-description"
+        placeholder="Movie description"
+        value={description}
+        onChange={(event) => setDescription(event.target.value)}
       />
-      {formError && (
-        <p className="form-error" role="alert">
-          {formError}
-        </p>
-      )}
-      <button className="add-button" type="submit">
-        ＋ Add movie
+
+      <input
+        className="add-movie-input"
+        type="url"
+        placeholder="Poster image URL"
+        value={posterURL}
+        onChange={(event) => setPosterURL(event.target.value)}
+      />
+
+      <input
+        className="add-movie-input"
+        type="url"
+        placeholder="YouTube trailer embed URL"
+        value={trailerURL}
+        onChange={(event) => setTrailerURL(event.target.value)}
+      />
+
+      <input
+        className="add-movie-input"
+        type="number"
+        placeholder="Rating (1–5)"
+        min="1"
+        max="5"
+        value={rating}
+        onChange={(event) => setRating(event.target.value)}
+      />
+
+      <button className="add-movie-button" type="submit">
+        Add Movie
       </button>
     </form>
   );
